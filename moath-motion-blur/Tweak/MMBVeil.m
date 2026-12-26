@@ -44,14 +44,14 @@ static char kVeilKey;
  UIView *host=self.superview;
  if(!host||!host.window||CGRectIsEmpty(self.bounds))return;
  BOOL wasHidden=self.hidden; self.hidden=YES;
- UIGraphicsBeginImageContextWithOptions(host.bounds.size,NO,0.0);
+ UIGraphicsBeginImageContextWithOptions(host.bounds.size,NO,1.0);
  BOOL drew=[host drawViewHierarchyInRect:host.bounds afterScreenUpdates:NO];
  UIImage *snapshot=UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext();
  self.hidden=wasHidden;
  if(!drew||!snapshot.CGImage)return;
  CIImage *input=[CIImage imageWithCGImage:snapshot.CGImage];
  CIFilter *filter=[CIFilter filterWithName:@"CIMotionBlur"]; if(!filter)return;
- CGFloat angle=atan2(self.motionDelta.y,self.motionDelta.x);
+ CGFloat angle=atan2(-self.motionDelta.y,self.motionDelta.x);
  [filter setValue:input forKey:kCIInputImageKey];
  [filter setValue:@(radius) forKey:kCIInputRadiusKey];
  [filter setValue:@(angle) forKey:kCIInputAngleKey];
@@ -85,7 +85,7 @@ static char kVeilKey;
 + (void)updateInHost:(UIView *)host frame:(CGRect)frame delta:(CGPoint)delta {
  if(!NSThread.isMainThread){__weak UIView *weakHost=host;dispatch_async(dispatch_get_main_queue(),^{UIView *strongHost=weakHost;if(strongHost)[self updateInHost:strongHost frame:frame delta:delta];});return;}
  MMBPrefs *prefs=MMBPrefs.shared;
- if(!prefs.enabled||!host||!host.window||NSProcessInfo.processInfo.lowPowerModeEnabled)return;
+ if(!prefs.enabled||prefs.intensity<=0.01||!host||!host.window||NSProcessInfo.processInfo.lowPowerModeEnabled){[self hideInHost:host];return;}
  CGFloat distance=hypot(delta.x,delta.y);if(distance<0.5)return;
  CGFloat gain=0.10+0.50*prefs.intensity;
  CGFloat radius=MIN(kMaxRadius,distance*gain*(0.5+prefs.sensitivity));if(radius<0.75)return;
@@ -96,6 +96,7 @@ static char kVeilKey;
  veil.hidden=NO;[veil startLink];
 }
 + (void)pulseInWindow:(UIWindow *)window direction:(CGPoint)direction {
+ if(!NSThread.isMainThread){__weak UIWindow *weakWindow=window;dispatch_async(dispatch_get_main_queue(),^{[self pulseInWindow:weakWindow direction:direction];});return;}
  if(!window){for(UIScene *scene in UIApplication.sharedApplication.connectedScenes){
   if(![scene isKindOfClass:UIWindowScene.class]||scene.activationState!=UISceneActivationStateForegroundActive)continue;
   for(UIWindow *candidate in ((UIWindowScene *)scene).windows)if(candidate.isKeyWindow){window=candidate;break;}
@@ -104,5 +105,9 @@ static char kVeilKey;
  if(!window)return;
  [self updateInHost:window frame:window.bounds delta:CGPointMake(direction.x*60.0,direction.y*60.0)];
 }
-+ (void)hideInHost:(UIView *)host { MMBVeil *veil=objc_getAssociatedObject(host,&kVeilKey);[veil stopAndClear]; }
++ (void)hideInHost:(UIView *)host {
+ if(!host)return;
+ if(!NSThread.isMainThread){__weak UIView *weakHost=host;dispatch_async(dispatch_get_main_queue(),^{UIView *strongHost=weakHost;if(strongHost)[self hideInHost:strongHost];});return;}
+ MMBVeil *veil=objc_getAssociatedObject(host,&kVeilKey);[veil stopAndClear];
+}
 @end

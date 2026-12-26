@@ -5,7 +5,7 @@ INSTALL_TARGET_PROCESSES = SpringBoard
 include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = MOATHMotionBlur
 MOATHMotionBlur_FILES = Tweak/Tweak.xm Tweak/MMBVeil.m Tweak/MMBPrefs.m
-MOATHMotionBlur_CFLAGS = -fobjc-arc -ITweak
+MOATHMotionBlur_CFLAGS = -fobjc-arc -ITweak -Wall
 MOATHMotionBlur_FRAMEWORKS = UIKit QuartzCore CoreGraphics CoreImage
 include $(THEOS_MAKE_PATH)/tweak.mk
 SUBPROJECTS += Preferences

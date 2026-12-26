@@ -19,7 +19,10 @@ static void MMBReloadPrefs(CFNotificationCenterRef c, void *o, CFStringRef n, co
 - (UIViewController *)popViewControllerAnimated:(BOOL)animated { UIViewController *r=%orig; if(animated)[MMBVeil pulseInWindow:self.view.window direction:CGPointMake(1,0)]; return r; }
 %end
 %hook UITabBarController
-- (void)setSelectedIndex:(NSUInteger)index { NSUInteger old=self.selectedIndex; %orig; if(index!=old)[MMBVeil pulseInWindow:self.view.window direction:CGPointMake(index>old?-1:1,0)]; }
+- (void)setSelectedViewController:(UIViewController *)vc {
+ NSUInteger old=self.selectedIndex; %orig; NSUInteger index=self.selectedIndex;
+ if(index!=old && old!=NSNotFound && index!=NSNotFound)[MMBVeil pulseInWindow:self.view.window direction:CGPointMake(index>old?-1:1,0)];
+}
 %end
 %ctor {
  @autoreleasepool {
