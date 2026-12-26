@@ -1,0 +1,5 @@
+packages/*.deb
+*.ipa
+build/
+Payload/
+.DS_Store
