@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>items</key><array>
+<dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>MOATH Motion Blur</string></dict>
+<dict><key>cell</key><string>PSSwitchCell</string><key>label</key><string>Enable</string><key>key</key><string>enabled</string><key>defaults</key><string>com.moath.motionblur</string><key>PostNotification</key><string>com.moath.motionblur/prefsChanged</string><key>default</key><true/></dict>
+<dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>Blur Intensity</string></dict>
+<dict><key>cell</key><string>PSSliderCell</string><key>label</key><string>Intensity</string><key>key</key><string>intensity</string><key>defaults</key><string>com.moath.motionblur</string><key>PostNotification</key><string>com.moath.motionblur/prefsChanged</string><key>default</key><real>0.5</real><key>min</key><real>0</real><key>max</key><real>1</real><key>showValue</key><true/></dict>
+<dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>Animation Sensitivity</string></dict>
+<dict><key>cell</key><string>PSSliderCell</string><key>label</key><string>Sensitivity</string><key>key</key><string>sensitivity</string><key>defaults</key><string>com.moath.motionblur</string><key>PostNotification</key><string>com.moath.motionblur/prefsChanged</string><key>default</key><real>0.5</real><key>min</key><real>0</real><key>max</key><real>1</real><key>showValue</key><true/></dict>
+<dict><key>cell</key><string>PSButtonCell</string><key>label</key><string>Restore Defaults</string><key>action</key><string>restoreDefaults</string></dict>
+</array><key>title</key><string>MOATH Motion Blur</string></dict></plist>
