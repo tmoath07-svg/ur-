@@ -1,0 +1,9 @@
+Package: com.moath.motionblur
+Name: MOATH Motion Blur
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Directional motion blur for iOS interface movement (experimental)
+Maintainer: MOATH
+Author: MOATH
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
